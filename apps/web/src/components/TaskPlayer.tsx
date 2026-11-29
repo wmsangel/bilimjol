@@ -32,10 +32,6 @@ import { speak, speechSupported, stopSpeaking } from "@/lib/speech";
 import { helperGradient } from "@/lib/helperTheme";
 import { gradeBadge } from "@/lib/classContent";
 
-// Контакт администратора (пока оплата картой не подключена). Переопределяется env.
-const ADMIN_TG =
-  process.env.NEXT_PUBLIC_ADMIN_TELEGRAM ?? "https://t.me/izagorodnyi";
-
 // Email для сообщений об ошибке в задании.
 const CONTACT_EMAIL =
   process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "wmsangel@gmail.com";
@@ -784,23 +780,22 @@ export function TaskPlayer({
                     <p className="mt-1 text-sm text-[#7a5a1e]/80">
                       {tpl(labels.lockedText, { count: lockedCount })}
                     </p>
-                    <a
-                      href={ADMIN_TG}
-                      target="_blank"
-                      rel="noopener"
-                      onClick={() =>
+                    <Link
+                      href={`/${locale}/subscribe`}
+                      onClick={() => {
                         pushEvent("subscribe_click", {
                           grade,
                           plan: "premium",
                           price: PRICE.monthly.usd,
                           currency: "USD",
                           source: "play_paywall",
-                        })
-                      }
+                        });
+                        pushEvent("cta_click", { placement: "play-paywall" });
+                      }}
                       className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#191539] px-6 py-2.5 font-bold text-white shadow-md transition hover:brightness-125 active:scale-[.98]"
                     >
-                      <span aria-hidden="true">✈️</span> {labels.subscribeCta}
-                    </a>
+                      <span aria-hidden="true">🔓</span> {labels.subscribeCta}
+                    </Link>
                   </div>
                 )}
 

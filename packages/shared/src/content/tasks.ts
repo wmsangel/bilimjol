@@ -1638,7 +1638,10 @@ const baseTasks: Task[] = [
 ];
 
 // starTasks идут последними — «задание со звёздочкой» замыкает каждую тему.
-export const tasks: Task[] = [
+/** Сколько первых заданий каждой темы бесплатно (решение владельца 29.11.2026, вариант A). */
+export const FREE_TASKS_PER_TOPIC = 8;
+
+const allTasks: Task[] = [
   ...baseTasks,
   ...generatedTasks,
   ...starTasks,
@@ -1660,6 +1663,16 @@ export const tasks: Task[] = [
   ...physics9Tasks,
   ...biology6Tasks,
 ];
+
+// Единый пейвол: бесплатны первые FREE_TASKS_PER_TOPIC заданий каждой темы
+// (в порядке списка), остальные — по подписке. Поле free у отдельных заданий
+// выше игнорируется — правило одно на весь контент.
+const seenPerTopic = new Map<string, number>();
+export const tasks: Task[] = allTasks.map((t) => {
+  const i = seenPerTopic.get(t.topic) ?? 0;
+  seenPerTopic.set(t.topic, i + 1);
+  return { ...t, free: i < FREE_TASKS_PER_TOPIC };
+});
 
 export function getTasks(filter?: {
   subject?: Task["subject"];
