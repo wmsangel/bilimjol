@@ -92,6 +92,7 @@ export function SubscribePlans({
   const [checkoutFailed, setCheckoutFailed] = useState(false);
   const [guestEmail, setGuestEmail] = useState("");
   const [guestError, setGuestError] = useState<string | null>(null);
+  const [emailExists, setEmailExists] = useState(false);
   // Праздничный экран — только при активации ИМЕННО в этой сессии (после оплаты),
   // а не при обычном заходе на страницу с уже активной подпиской.
   const [celebrate, setCelebrate] = useState(false);
@@ -273,6 +274,10 @@ export function SubscribePlans({
       sendGa4Event("checkout_open", { plan: selected.key, source: "subscribe_guest" });
     } catch (e) {
       if (e instanceof ApiError && e.status === 409) {
+        // Email уже зарегистрирован: раньше человек просто уходил без единого
+        // события. Фиксируем причину и ведём во вход с возвратом к оплате.
+        sendGa4Event("checkout_error", { plan: selected.key, source: "subscribe_guest", reason: "email_exists" });
+        setEmailExists(true);
         setGuestError(
           t(
             "У этого email уже есть аккаунт — войдите.",
@@ -281,7 +286,11 @@ export function SubscribePlans({
         );
       } else {
         setCheckoutFailed(true);
-        sendGa4Event("checkout_error", { plan: selected.key, source: "subscribe_guest" });
+        sendGa4Event("checkout_error", {
+          plan: selected.key,
+          source: "subscribe_guest",
+          reason: e instanceof ApiError ? `api_${e.status}` : "paddle_or_network",
+        });
         setGuestError(
           t("Не удалось начать оплату", "Төлөмдү баштоо мүмкүн болбоду"),
         );
@@ -358,6 +367,7 @@ export function SubscribePlans({
               onChange={(e) => {
                 setGuestEmail(e.target.value);
                 if (guestError) setGuestError(null);
+                if (emailExists) setEmailExists(false);
               }}
               placeholder={t("Ваш email", "Сиздин email")}
               className="mb-3 w-full rounded-full border border-white/15 bg-white/[.06] px-5 py-3.5 text-base text-white outline-none placeholder:text-[#9a96c8] focus:border-[#e6c079]"
@@ -371,6 +381,15 @@ export function SubscribePlans({
               <p className="mt-2 text-center text-sm font-semibold text-[#f3a9a9]">
                 {guestError}
               </p>
+            )}
+            {emailExists && (
+              <Link
+                href={`${loginHref}?next=${encodeURIComponent(`/${locale}/subscribe`)}`}
+                onClick={() => sendGa4Event("cta_click", { placement: "subscribe-login-existing", item: "login" })}
+                className="mt-2 flex w-full items-center justify-center rounded-full border-2 border-[#e6c079] px-6 py-3 text-base font-extrabold text-[#e6c079] transition hover:bg-white/10"
+              >
+                {t("Войти и вернуться к оплате", "Кирип, төлөмгө кайтуу")}
+              </Link>
             )}
             <p className="mt-3 text-center text-sm text-[#b9b3e6]">
               {t(
