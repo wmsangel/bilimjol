@@ -1,3 +1,4 @@
+import { organizationJsonLd } from "@/lib/seo";
 import type { Metadata } from "next";
 import { Nunito, Comfortaa } from "next/font/google";
 import { notFound } from "next/navigation";
@@ -159,16 +160,7 @@ export default async function RootLayout({
           data={{
             "@context": "https://schema.org",
             "@graph": [
-              {
-                "@type": "EducationalOrganization",
-                "@id": `${SITE}/#org`,
-                name: "Bilimjol",
-                url: SITE,
-                logo: `${SITE}/icon`,
-                description: dict.meta.description,
-                inLanguage: ["ru", "ky"],
-                areaServed: "KG",
-              },
+              organizationJsonLd(dict.meta.description),
               {
                 "@type": "WebSite",
                 "@id": `${SITE}/#website`,

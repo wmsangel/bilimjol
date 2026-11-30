@@ -122,3 +122,37 @@ export function productJsonLd(
     ],
   };
 }
+
+/** Официальные профили проекта (только наши; каждый URL проверен на 200). */
+export const OFFICIAL_PROFILES = {
+  instagram: "https://www.instagram.com/bilimjol/",
+} as const;
+
+/**
+ * Organization/EducationalOrganization «Bilimjol» с создателем. Единый узел
+ * `${SITE}/#org` — на него ссылаются WebSite, Course, Article и т.д.
+ * Только имя и город создателя, без адреса и контактов.
+ */
+export function organizationJsonLd(description: string): Record<string, unknown> {
+  return {
+    "@type": "EducationalOrganization",
+    "@id": `${SITE}/#org`,
+    name: "Bilimjol",
+    url: SITE,
+    logo: `${SITE}/icon`,
+    description,
+    inLanguage: ["ru", "ky"],
+    areaServed: "KG",
+    foundingDate: "2026",
+    founder: {
+      "@type": "Person",
+      "@id": `${SITE}/#founder`,
+      name: "Igor Zagorodnyi",
+      alternateName: "Игорь Загородный",
+      jobTitle: "Developer, founder of Bilimjol",
+      url: `${SITE}/ru/about`,
+      address: { "@type": "PostalAddress", addressLocality: "Bishkek", addressCountry: "KG" },
+    },
+    sameAs: [OFFICIAL_PROFILES.instagram],
+  };
+}
