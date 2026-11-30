@@ -3,24 +3,24 @@
 import { sendGa4Event } from "@/lib/gtm";
 import type { Locale } from "@izn-study/shared";
 
-// Скромная подпись студии в подвале (сетевое решение 20.11). Анкор — только имя
-// домена (брендовый, без ключевых слов), ссылка rel="nofollow noopener", чтобы
-// сквозные ссылки сети не выглядели схемой ссылок. Событие outbound_click.
-export function StudioCredit({ lang }: { lang: Locale }) {
+// Подпись создателя в подвале: «Сделано: Игорь Загородный», имя — ссылка на
+// izagorodnyi.dev с rel="nofollow noopener" (сетевое решение 20.11, уточнено 30.11).
+// Событие outbound_click. tone="dark" — для тёмного подвала лендинга.
+export function StudioCredit({ lang, tone = "light" }: { lang: Locale; tone?: "light" | "dark" }) {
   const ky = lang === "ky";
+  const base = tone === "dark" ? "text-[#8f89c0] hover:text-[#e6c079]" : "text-[#8f8aa8] hover:text-[#5c5880]";
   return (
-    <span className="text-[#8f8aa8]">
-      {ky ? "" : "Сделано студией "}
+    <span className={tone === "dark" ? "text-[#8f89c0]" : "text-[#8f8aa8]"}>
+      {ky ? "Жасаган: " : "Сделано: "}
       <a
         href="https://izagorodnyi.dev"
         target="_blank"
         rel="nofollow noopener"
         onClick={() => sendGa4Event("outbound_click", { host: "izagorodnyi.dev", item: "izagorodnyi.dev" })}
-        className="font-semibold text-[#8f8aa8] transition hover:text-[#5c5880] hover:underline"
+        className={`font-semibold transition hover:underline ${base}`}
       >
-        izagorodnyi.dev
+        Игорь Загородный
       </a>
-      {ky ? " студиясы жасаган" : ""}
     </span>
   );
 }

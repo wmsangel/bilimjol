@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Locale } from "@/i18n/config";
 import { JsonLd } from "@/components/JsonLd";
 import { LandingHeaderCta } from "./LandingHeaderCta";
+import { StudioCredit } from "./StudioCredit";
 import { faqJsonLd } from "@/lib/seo";
 import { buildCharacter } from "@/lib/characterArt";
 import { PRICE, approxLocalMonthly } from "@/lib/pricing";
@@ -585,7 +586,7 @@ export function Landing({ lang }: { lang: Locale }) {
           </div>
         </div>
         <div className="flex justify-between pt-6 text-sm text-[#8f89c0]">
-          <span>© {new Date().getFullYear()} Bilimjol</span><span>bilimjol.com</span>
+          <span>© {new Date().getFullYear()} Bilimjol</span><StudioCredit lang={lang} tone="dark" />
         </div>
       </footer>
     </div>
