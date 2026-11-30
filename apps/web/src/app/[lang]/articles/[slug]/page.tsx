@@ -185,6 +185,18 @@ export default async function ArticlePage({
           </Link>
         </div>
 
+        {slug === "logicheskie-zadachi" && (
+          <Link
+            href={`/${lang}/matematika/logika-dlya-detej`}
+            className="mt-10 flex items-center gap-3 rounded-2xl bg-[#6d5cf7] p-4 font-display font-bold text-white transition hover:brightness-110"
+          >
+            <span className="text-2xl" aria-hidden="true">🧩</span>
+            {lang === "ky"
+              ? "5–6 жаштагыларга логикалык оюндар жана тапшырмалар →"
+              : "Логические игры и задания для детей 5–6 лет →"}
+          </Link>
+        )}
+
         {(practiceGame || practiceTest || testMap?.readiness) && (
           <section className="mt-12">
             <h2 className="font-display text-lg font-bold text-[#5c5880]">
