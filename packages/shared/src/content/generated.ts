@@ -331,7 +331,7 @@ function vowelTasks(topic: string, grade: Grade, letters: [string, boolean][], f
 interface Word { ru: string; ky: string }
 const NOUNS: Word[] = [
   { ru: "стол", ky: "үстөл" }, { ru: "дом", ky: "үй" }, { ru: "книга", ky: "китеп" },
-  { ru: "окно", ky: "терезе" }, { ru: "машина", ky: "машине" }, { ru: "дерево", ky: "дарак" },
+  { ru: "окно", ky: "терезе" }, { ru: "машина", ky: "машина" }, { ru: "дерево", ky: "дарак" },
   { ru: "город", ky: "шаар" }, { ru: "река", ky: "дарыя" }, { ru: "гора", ky: "тоо" },
   { ru: "цветок", ky: "гүл" },
 ];
@@ -500,7 +500,7 @@ const READING_EXTRA: Task[] = [
     id: "g-read-words-a", type: "number_input", subject: "reading", topic: "read-words", grade: 2,
     difficulty: 2, free: true,
     prompt: {
-      ru: "Сколько слов в предложении: «Дети играют во дворе»?",
+      ru: "Сколько слов в предложении: «Дети играют снаружи»?",
       ky: "«Балдар короодо ойношот» сүйлөмүндө канча сөз?",
     },
     answer: 3,

@@ -495,9 +495,9 @@ const READING: Task[] = [
     id: "g-read5-e", type: "single_choice", subject: "reading", topic: "read5", grade: 5,
     difficulty: 2, free: false,
     prompt: { ru: "Найди существительное", ky: "Зат атоочту тап" },
-    options: [{ ru: "зелёный", ky: "жашыл" }, { ru: "машина", ky: "машине" }, { ru: "бегать", ky: "чуркоо" }],
+    options: [{ ru: "зелёный", ky: "жашыл" }, { ru: "машина", ky: "машина" }, { ru: "бегать", ky: "чуркоо" }],
     correctIndex: 1,
-    explanation: { ru: "«Машина» — предмет.", ky: "«Машине» — зат." },
+    explanation: { ru: "«Машина» — предмет.", ky: "«Машина» — зат." },
   },
   {
     id: "g-read6-d", type: "single_choice", subject: "reading", topic: "read6", grade: 6,
@@ -1107,10 +1107,10 @@ const WORLD_LOWER: Task[] = [
   {
     id: "g-world3-b", type: "single_choice", subject: "world", topic: "world3", grade: 3,
     difficulty: 2, free: true,
-    prompt: { ru: "Кто дышит под водой жабрами?", ky: "Суу астында бранхий менен ким дем алат?" },
+    prompt: { ru: "Кто дышит под водой жабрами?", ky: "Суу астында желбезек менен ким дем алат?" },
     options: [{ ru: "рыба", ky: "балык" }, { ru: "кошка", ky: "мышык" }, { ru: "птица", ky: "куш" }],
     correctIndex: 0,
-    explanation: { ru: "Рыбы дышат жабрами под водой.", ky: "Балыктар суу астында бранхий менен дем алат." },
+    explanation: { ru: "Рыбы дышат жабрами под водой.", ky: "Балыктар суу астында желбезек менен дем алат." },
   },
   {
     id: "g-world3-c", type: "single_choice", subject: "world", topic: "world3", grade: 3,
