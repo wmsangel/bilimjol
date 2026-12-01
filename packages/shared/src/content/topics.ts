@@ -15,7 +15,7 @@ export interface Topic {
 export const topics: Topic[] = [
   // ── Подготовка к школе (класс 0) ──────────────────────
   { id: "pre-count", subject: "math", grade: 0, icon: "🔢", difficulty: 1, order: 1,
-    title: { ru: "Счёт до 5", ky: "5ке чейин санөө" } },
+    title: { ru: "Счёт до 5", ky: "5ке чейин саноо" } },
   { id: "pre-more", subject: "math", grade: 0, icon: "⚖️", difficulty: 1, order: 2,
     title: { ru: "Где больше", ky: "Кайда көп" } },
   { id: "pre-odd", subject: "logic", grade: 0, icon: "🍎", difficulty: 1, order: 3,
@@ -35,7 +35,7 @@ export const topics: Topic[] = [
   { id: "log-odd", subject: "logic", grade: 1, icon: "🍎", difficulty: 1, order: 1,
     title: { ru: "Найди лишнее", ky: "Ашыгын тап" } },
   { id: "log-seq", subject: "logic", grade: 1, icon: "🔷", difficulty: 2, order: 2,
-    title: { ru: "Закономерности", ky: "Закон ченемдер" } },
+    title: { ru: "Закономерности", ky: "Мыйзам ченемдер" } },
   { id: "math-count", subject: "math", grade: 1, icon: "🔢", difficulty: 1, order: 3,
     title: { ru: "Счёт", ky: "Эсептөө" } },
   { id: "math-add", subject: "math", grade: 1, icon: "➕", difficulty: 2, order: 4,
@@ -89,7 +89,7 @@ export const topics: Topic[] = [
   { id: "m4-frac", subject: "math", grade: 4, icon: "🍰", difficulty: 3, order: 3,
     title: { ru: "Доли и дроби", ky: "Үлүштөр жана бөлчөктөр" } },
   { id: "log4", subject: "logic", grade: 4, icon: "🧠", difficulty: 3, order: 4,
-    title: { ru: "Закономерности", ky: "Закон ченемдер" } },
+    title: { ru: "Закономерности", ky: "Мыйзам ченемдер" } },
   { id: "read4", subject: "reading", grade: 4, icon: "📖", difficulty: 3, order: 5,
     title: { ru: "Слова в тексте", ky: "Тексттеги сөздөр" } },
   { id: "world4", subject: "world", grade: 4, icon: "🌍", difficulty: 2, order: 6,

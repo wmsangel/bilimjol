@@ -24,9 +24,9 @@ export const starTasks: Task[] = [
     id: "star-pre-odd", type: "single_choice", subject: "logic", topic: "pre-odd", grade: 0,
     difficulty: 2, free: true, star: true,
     prompt: { ru: "Что здесь лишнее?", ky: "Бул жерде эмне ашык?" },
-    options: [{ ru: "яблоко", ky: "алма" }, { ru: "груша", ky: "алмурут" }, { ru: "банан", ky: "банан" }, { ru: "машина", ky: "машине" }],
+    options: [{ ru: "яблоко", ky: "алма" }, { ru: "груша", ky: "алмурут" }, { ru: "банан", ky: "банан" }, { ru: "машина", ky: "машина" }],
     correctIndex: 3,
-    explanation: { ru: "Машина — не фрукт.", ky: "Машине — мөмө эмес." },
+    explanation: { ru: "Машина — не фрукт.", ky: "Машина — мөмө эмес." },
   },
   {
     id: "star-pre-shapes", type: "number_input", subject: "logic", topic: "pre-shapes", grade: 0,
