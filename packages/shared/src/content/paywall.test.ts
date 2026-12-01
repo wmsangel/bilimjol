@@ -12,3 +12,16 @@ describe("пейвол: первые N заданий каждой темы бе
     }
   });
 });
+
+describe("согласованность задания и темы", () => {
+  it("предмет и класс каждого задания совпадают с темой", async () => {
+    const { topics } = await import("./topics");
+    const tm = new Map(topics.map((t) => [t.id, t]));
+    for (const t of tasks) {
+      const topic = tm.get(t.topic);
+      expect(topic, t.id).toBeTruthy();
+      expect(t.subject, t.id).toBe(topic!.subject);
+      expect(t.grade, t.id).toBe(topic!.grade);
+    }
+  });
+});

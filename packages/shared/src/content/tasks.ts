@@ -1,4 +1,5 @@
 import type { Task } from "./types";
+import { topics } from "./topics";
 import { generatedTasks } from "./generated";
 import { starTasks } from "./stars";
 import { olympiadTasks } from "./olympiad";
@@ -1664,14 +1665,38 @@ const allTasks: Task[] = [
   ...biology6Tasks,
 ];
 
+// Перенос заданий в подходящие темы/классы (решение владельца 01.12.2026 по итогам
+// аудита контента). id и тексты не меняются — только topic и grade.
+const RETOPIC: Record<string, { topic: string; grade: number }> = {
+  // физика, лежавшая в химии 9 кл. → физические темы 9 кл.
+  "g-world9-b": { topic: "phys9-energy", grade: 9 },
+  "g-world9-g": { topic: "phys9-energy", grade: 9 },
+  "g-world9-e": { topic: "phys9-current", grade: 9 },
+  "g-world9-h": { topic: "phys9-current", grade: 9 },
+  "f-w9-1": { topic: "phys9-current", grade: 9 },
+  // химия, лежавшая в физике 8, 10, 11 кл. → химия 9 кл.
+  "g-world8-a": { topic: "world9", grade: 9 },
+  "g-world8-e": { topic: "world9", grade: 9 },
+  "star-world8": { topic: "world9", grade: 9 },
+  "g-world11-b": { topic: "world9", grade: 9 },
+  "g-world11-c": { topic: "world9", grade: 9 },
+  "fw-w10-3": { topic: "world9", grade: 9 },
+  // задание про сравнение кружков — уровень 1 класса (темы «сравнение» для 2 класса нет)
+  "f5-2-2": { topic: "math-compare", grade: 1 },
+};
+const topicSubject = new Map(topics.map((t) => [t.id, t.subject]));
+
 // Единый пейвол: бесплатны первые FREE_TASKS_PER_TOPIC заданий каждой темы
 // (в порядке списка), остальные — по подписке. Поле free у отдельных заданий
-// выше игнорируется — правило одно на весь контент.
+// выше игнорируется — правило одно на весь контент. Предмет задания всегда равен
+// предмету его темы (решение владельца 01.12.2026).
 const seenPerTopic = new Map<string, number>();
-export const tasks: Task[] = allTasks.map((t) => {
+export const tasks: Task[] = allTasks.map((t0) => {
+  const mv = RETOPIC[t0.id];
+  const t = mv ? { ...t0, topic: mv.topic, grade: mv.grade } : t0;
   const i = seenPerTopic.get(t.topic) ?? 0;
   seenPerTopic.set(t.topic, i + 1);
-  return { ...t, free: i < FREE_TASKS_PER_TOPIC };
+  return { ...t, subject: topicSubject.get(t.topic) ?? t.subject, free: i < FREE_TASKS_PER_TOPIC };
 });
 
 export function getTasks(filter?: {

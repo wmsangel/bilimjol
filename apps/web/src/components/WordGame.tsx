@@ -52,6 +52,8 @@ const WORDS: Record<Locale, WordItem[]> = {
     { emoji: "🚀", syllables: ["РА", "КЕ", "ТА"] },
     { emoji: "🐦", syllables: ["СО", "РО", "КА"] },
     { emoji: "🌳", syllables: ["БЕ", "РЁ", "ЗА"] },
+    { emoji: "🚲", syllables: ["ВЕ", "ЛО", "СИ", "ПЕД"] },
+    { emoji: "📺", syllables: ["ТЕ", "ЛЕ", "ВИ", "ЗОР"] },
   ],
   ky: [
     { emoji: "🐰", syllables: ["КО", "ЁН"] },
@@ -64,6 +66,19 @@ const WORDS: Record<Locale, WordItem[]> = {
     { emoji: "🚀", syllables: ["РА", "КЕ", "ТА"] },
     { emoji: "🎸", syllables: ["ГИ", "ТА", "РА"] },
     { emoji: "📞", syllables: ["ТЕ", "ЛЕ", "ФОН"] },
+    { emoji: "🐴", syllables: ["ЖЫЛ", "КЫ"] },
+    { emoji: "🍎", syllables: ["АЛ", "МА"] },
+    { emoji: "🐟", syllables: ["БА", "ЛЫК"] },
+    { emoji: "🐱", syllables: ["МЫ", "ШЫК"] },
+    { emoji: "🍉", syllables: ["ДАР", "БЫЗ"] },
+    { emoji: "🦅", syllables: ["БҮР", "КҮТ"] },
+    { emoji: "🌳", syllables: ["ДА", "РАК"] },
+    { emoji: "🍐", syllables: ["АЛ", "МУ", "РУТ"] },
+    { emoji: "🪟", syllables: ["ТЕ", "РЕ", "ЗЕ"] },
+    { emoji: "🍫", syllables: ["ШО", "КО", "ЛАД"] },
+    { emoji: "🚌", syllables: ["АВ", "ТО", "БУС"] },
+    { emoji: "🚲", syllables: ["ВЕ", "ЛО", "СИ", "ПЕД"] },
+    { emoji: "📺", syllables: ["ТЕ", "ЛЕ", "ВИ", "ЗОР"] },
   ],
 };
 
@@ -75,7 +90,8 @@ function poolForLevel(locale: Locale, level: LevelId): WordItem[] {
   const all = WORDS[locale];
   if (level === "easy") return all.filter((w) => syllableCount(w) === 2);
   if (level === "medium") return all.filter((w) => syllableCount(w) === 3);
-  return all.filter((w) => syllableCount(w) >= 3);
+  const long = all.filter((w) => syllableCount(w) >= 4);
+  return long.length >= 2 ? long : all.filter((w) => syllableCount(w) >= 3);
 }
 
 function shuffle<T>(arr: T[]): T[] {

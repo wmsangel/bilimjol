@@ -191,7 +191,7 @@ const WORLD_POOL: Record<string, unknown>[] = [
     options: [{ ru: "Тихий", ky: "Тынч" }, { ru: "Индийский", ky: "Инди" }, { ru: "Атлантический", ky: "Атлантика" }],
     correctIndex: 0, explanation: { ru: "Тихий океан.", ky: "Тынч океан." } },
   { type: "number_input", subject: "world", topic: "test", grade: 0, difficulty: 2, free: true,
-    prompt: { ru: "Сколько материков на Земле?", ky: "Жерде канча материк бар?" },
+    prompt: { ru: "Сколько материков на Земле (по школьной географии)?", ky: "Мектеп географиясы боюнча Жерде канча материк бар?" },
     answer: 6, explanation: { ru: "Шесть.", ky: "Алты." } },
   { type: "single_choice", subject: "world", topic: "test", grade: 0, difficulty: 2, free: true,
     prompt: { ru: "Какой орган перекачивает кровь?", ky: "Кайсы орган канды айдайт?" },

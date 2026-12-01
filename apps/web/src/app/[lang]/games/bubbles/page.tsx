@@ -64,7 +64,7 @@ export default async function BubblesPage({
           gameTitle={dict.games.bubbles.title}
           source="game_bubbles"
         >
-          <BubbleGame labels={dict.games.bubbles} homeHref={`/${lang}/games`} />
+          <BubbleGame labels={dict.games.bubbles} homeHref={`/${lang}/games`} locale={lang} />
         </PremiumGate>
       </main>
       <GameOutro lang={lang} currentSlug="/games/bubbles" />

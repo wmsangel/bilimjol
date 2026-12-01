@@ -45,7 +45,7 @@ function drawPair(level: LevelId): { label: string; value: number } {
   }
   const p = [10, 20, 25, 50][Math.floor(Math.random() * 4)];
   const n = r(2, 12) * 20; // кратно 20 → целый ответ для всех p
-  return { label: `${p}% от ${n}`, value: Math.round((p * n) / 100) };
+  return { label: `${n} × ${p}%`, value: Math.round((p * n) / 100) };
 }
 
 interface Card {

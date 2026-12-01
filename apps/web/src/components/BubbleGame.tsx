@@ -26,8 +26,13 @@ export interface BubbleLabels {
 type RuleId = keyof BubbleLabels["rules"];
 const DURATION = 45;
 const BEST_KEY = "izn.study:bubbles-best:v1";
-const VOWELS = "АЕЁИОУЫЭЮЯ";
-const CONSON = "БВГДЖЗКЛМНПРСТФХЦЧШЩ";
+// Русский алфавит + кыргызские буквы Ө, Ү (гласные) и Ң (согласная) для KY-страницы.
+const VOWELS_RU = "АЕЁИОУЫЭЮЯ";
+const CONSON_RU = "БВГДЖЗКЛМНПРСТФХЦЧШЩ";
+const VOWELS_KY = "АЕЁИОӨУҮЫЭЮЯ";
+const CONSON_KY = "БВГДЖЗКЛМНҢПРСТФХЦЧШЩ";
+const ALPHA = (locale: string) =>
+  locale === "ky" ? { v: VOWELS_KY, c: CONSON_KY } : { v: VOWELS_RU, c: CONSON_RU };
 
 const rand = (min: number, max: number) =>
   Math.floor(Math.random() * (max - min + 1)) + min;
@@ -44,7 +49,7 @@ const NUMBER_RULES: RuleId[] = ["even", "odd", "mult3", "gt10"];
 const ALL_RULES: RuleId[] = [...NUMBER_RULES, "vowels"];
 
 function matches(rule: RuleId, v: string | number): boolean {
-  if (rule === "vowels") return VOWELS.includes(String(v));
+  if (rule === "vowels") return (VOWELS_KY).includes(String(v));
   const n = Number(v);
   if (rule === "even") return n % 2 === 0;
   if (rule === "odd") return n % 2 === 1;
@@ -58,11 +63,11 @@ interface Bubble {
 }
 
 let uid = 0;
-function makeBoard(rule: RuleId): { rule: RuleId; bubbles: Bubble[] } {
+function makeBoard(rule: RuleId, locale: string): { rule: RuleId; bubbles: Bubble[] } {
   const values: (string | number)[] = [];
   if (rule === "vowels") {
-    const good = shuffle(VOWELS.split("")).slice(0, rand(3, 4));
-    const bad = shuffle(CONSON.split("")).slice(0, 9 - good.length);
+    const good = shuffle(ALPHA(locale).v.split("")).slice(0, rand(3, 4));
+    const bad = shuffle(ALPHA(locale).c.split("")).slice(0, 9 - good.length);
     values.push(...good, ...bad);
   } else {
     // числовое правило: гарантируем 3–5 подходящих
@@ -112,9 +117,11 @@ const HUES = [
 export function BubbleGame({
   labels,
   homeHref,
+  locale = "ru",
 }: {
   labels: BubbleLabels;
   homeHref: string;
+  locale?: string;
 }) {
   const [playing, setPlaying] = useState(false);
   const [board, setBoard] = useState<{ rule: RuleId; bubbles: Bubble[] } | null>(
@@ -158,7 +165,7 @@ export function BubbleGame({
     setScore(0);
     setLeft(DURATION);
     setPopped(new Set());
-    setBoard(makeBoard(nextRule(null)));
+    setBoard(makeBoard(nextRule(null), locale));
     if (timer.current) clearInterval(timer.current);
     timer.current = setInterval(() => {
       setLeft((s) => {
@@ -186,7 +193,7 @@ export function BubbleGame({
         // доска пройдена — новая с новым правилом
         setTimeout(() => {
           setPopped(new Set());
-          setBoard((prev) => makeBoard(nextRule(prev ? prev.rule : null)));
+          setBoard((prev) => makeBoard(nextRule(prev ? prev.rule : null), locale));
         }, 220);
       }
     } else {
