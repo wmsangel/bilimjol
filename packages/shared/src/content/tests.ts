@@ -355,8 +355,8 @@ const VOCAB_POOL: Record<string, unknown>[] = [
     correctIndex: 0, explanation: { ru: "«Храбрый» — близко по значению.", ky: "«Кайраттуу» — мааниси жакын." } },
   { type: "single_choice", subject: "reading", topic: "test", grade: 0, difficulty: 2, free: true,
     prompt: { ru: "Антоним к слову «добрый»?", ky: "«Боорукер» сөзүнүн антоними?" },
-    options: [{ ru: "злой", ky: "жаман" }, { ru: "весёлый", ky: "шайыр" }, { ru: "тихий", ky: "акырын" }],
-    correctIndex: 0, explanation: { ru: "Добрый ↔ злой.", ky: "Боорукер ↔ жаман." } },
+    options: [{ ru: "злой", ky: "заардуу" }, { ru: "весёлый", ky: "шайыр" }, { ru: "тихий", ky: "акырын" }],
+    correctIndex: 0, explanation: { ru: "Добрый ↔ злой.", ky: "Боорукер ↔ заардуу." } },
 ];
 
 // ── Кыргызстан: география, природа, культура. Сильный локальный запрос.
