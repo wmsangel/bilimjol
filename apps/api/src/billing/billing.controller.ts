@@ -35,6 +35,16 @@ export class BillingController {
     return this.billing.resume(userId);
   }
 
+  @Get("plan-change")
+  planChangePreview(@CurrentUser() userId: string) {
+    return this.billing.planChangePreview(userId);
+  }
+
+  @Post("plan-change")
+  planChange(@CurrentUser() userId: string) {
+    return this.billing.planChange(userId);
+  }
+
   @Post("payment-method")
   paymentMethod(@CurrentUser() userId: string) {
     return this.billing.paymentMethodUpdate(userId);

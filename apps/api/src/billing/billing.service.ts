@@ -14,7 +14,10 @@ import {
   updatePaymentMethodTransaction,
   getSubscriptionState,
   removeScheduledChange,
+  previewPlanChange,
+  changePlan,
   type PaddleTransaction,
+  type PlanChangePreview,
 } from "./paddle-api";
 
 const PLAN_DAYS: Record<string, number> = { monthly: 30 };
@@ -238,6 +241,52 @@ export class BillingService {
     throw new BadRequestException(
       "Подписку нельзя возобновить автоматически — обновите карту или напишите нам",
     );
+  }
+
+  /**
+   * Можно ли перевести подписку с месяца на год и сколько это стоит. Условия:
+   * Paddle настроен, подписка наша, на месячном плане, активна в Paddle и без
+   * запланированной отмены/паузы (иначе PATCH будет заблокирован pending-изменениями).
+   * Возвращает точный расчёт Paddle (preview) — списание делает только planChange().
+   */
+  async planChangePreview(
+    userId: string,
+  ): Promise<
+    | { eligible: false; reason: "unavailable" | "not_monthly" | "not_active" | "scheduled_change" }
+    | ({ eligible: true } & PlanChangePreview)
+  > {
+    if (!paddleConfigured()) return { eligible: false, reason: "unavailable" };
+    const sub = await this.paddleSub(userId);
+    if (!sub?.externalId || sub.plan !== "monthly") {
+      return { eligible: false, reason: sub?.externalId ? "not_monthly" : "unavailable" };
+    }
+    const remote = await getSubscriptionState(sub.externalId);
+    if (remote.status !== "active" && remote.status !== "trialing") {
+      return { eligible: false, reason: "not_active" };
+    }
+    if (remote.scheduledAction) return { eligible: false, reason: "scheduled_change" };
+    const preview = await previewPlanChange(sub.externalId);
+    return { eligible: true, ...preview };
+  }
+
+  /** Перевод на годовой тариф (после подтверждения пользователем в кабинете). */
+  async planChange(
+    userId: string,
+  ): Promise<{ ok: true; plan: "annual"; until: Date | null }> {
+    const info = await this.planChangePreview(userId);
+    if (!info.eligible) {
+      throw new BadRequestException("Сейчас перейти на годовой тариф нельзя");
+    }
+    const sub = await this.paddleSub(userId);
+    if (!sub?.externalId) throw new BadRequestException("Подписка не найдена");
+    const { periodEnd } = await changePlan(sub.externalId);
+    const until = periodEnd ? new Date(periodEnd) : sub.currentPeriodEnd;
+    // Локально сразу годовая; вебхук subscription.updated подтвердит.
+    await this.prisma.subscription.update({
+      where: { id: sub.id },
+      data: { plan: "annual", currentPeriodEnd: until },
+    });
+    return { ok: true, plan: "annual", until };
   }
 
   /** Транзакция смены способа оплаты (веб завершает её в Paddle.js). */

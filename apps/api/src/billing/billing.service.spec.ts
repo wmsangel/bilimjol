@@ -14,6 +14,8 @@ const paddle = vi.hoisted(() => ({
     canceledAt: null as string | null,
   })),
   removeScheduledChange: vi.fn(async () => undefined),
+  previewPlanChange: vi.fn(async () => ({ chargeNow: "1250", credit: "100", currency: "USD", nextBilledAt: "2027-12-01T00:00:00Z" })),
+  changePlan: vi.fn(async () => ({ periodEnd: "2027-12-01T00:00:00Z" })),
 }));
 vi.mock("./paddle-api", () => paddle);
 
@@ -521,5 +523,51 @@ describe("resume() — возобновление отменённой подп�
     const prisma = canceledLocal();
     await expect(service(prisma).resume("u1")).rejects.toThrow();
     expect(paddle.getSubscriptionState).not.toHaveBeenCalled();
+  });
+});
+
+
+describe("смена тарифа Месяц → Год", () => {
+  const monthly = () =>
+    makePrisma([
+      { id: "s1", userId: "u1", plan: "monthly", status: "active", provider: "paddle", externalId: "sub_1", currentPeriodEnd: future(10) },
+    ]);
+  const active = () => paddle.getSubscriptionState.mockResolvedValueOnce({ status: "active", scheduledAction: null, periodEnd: future(10).toISOString(), canceledAt: null });
+
+  it("превью: активная месячная подписка → eligible и точный расчёт Paddle, Paddle PATCH не вызывается", async () => {
+    active();
+    const res: any = await service(monthly()).planChangePreview("u1");
+    expect(res.eligible).toBe(true);
+    expect(res.chargeNow).toBe("1250");
+    expect(paddle.changePlan).not.toHaveBeenCalled();
+  });
+
+  it("уже годовая → not_monthly", async () => {
+    const prisma = makePrisma([{ id: "s1", userId: "u1", plan: "annual", status: "active", provider: "paddle", externalId: "sub_1", currentPeriodEnd: future(300) }]);
+    const res: any = await service(prisma).planChangePreview("u1");
+    expect(res).toEqual({ eligible: false, reason: "not_monthly" });
+  });
+
+  it("запланирована отмена → scheduled_change (сначала нужно возобновить)", async () => {
+    paddle.getSubscriptionState.mockResolvedValueOnce({ status: "active", scheduledAction: "cancel", periodEnd: future(10).toISOString(), canceledAt: null });
+    const res: any = await service(monthly()).planChangePreview("u1");
+    expect(res).toEqual({ eligible: false, reason: "scheduled_change" });
+  });
+
+  it("подтверждение: PATCH в Paddle и локально annual с новым концом периода", async () => {
+    active(); // preview внутри planChange
+    const prisma = monthly();
+    const res = await service(prisma).planChange("u1");
+    expect(paddle.changePlan).toHaveBeenCalledWith("sub_1");
+    expect(res.plan).toBe("annual");
+    expect(prisma.__store[0].plan).toBe("annual");
+    expect(prisma.__store[0].currentPeriodEnd.toISOString()).toBe("2027-12-01T00:00:00.000Z");
+  });
+
+  it("нельзя, если не eligible → ошибка, Paddle не трогаем", async () => {
+    paddle.getSubscriptionState.mockResolvedValueOnce({ status: "canceled", scheduledAction: null, periodEnd: null, canceledAt: null });
+    paddle.changePlan.mockClear();
+    await expect(service(monthly()).planChange("u1")).rejects.toThrow();
+    expect(paddle.changePlan).not.toHaveBeenCalled();
   });
 });

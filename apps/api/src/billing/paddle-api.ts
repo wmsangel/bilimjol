@@ -174,3 +174,63 @@ export async function updatePaymentMethodTransaction(
   if (!id) throw new Error("Paddle не вернул transaction id");
   return String(id);
 }
+
+/** Годовая цена Bilimjol Premium (price_id в общем Paddle-аккаунте сети). */
+export const ANNUAL_PRICE_ID =
+  process.env.PADDLE_PRICE_ANNUAL?.trim() || "pri_01m3bx124svzmzasfd2mct47h0";
+
+export interface PlanChangePreview {
+  /** Сколько спишется прямо сейчас (минорные единицы валюты, строка как у Paddle) или null. */
+  chargeNow: string | null;
+  /** Кредит за неиспользованную часть месячного периода (минорные единицы) или null. */
+  credit: string | null;
+  currency: string;
+  /** Следующее списание после смены (ISO) или null. */
+  nextBilledAt: string | null;
+}
+
+const planChangeBody = (priceId: string) => ({
+  items: [{ price_id: priceId, quantity: 1 }],
+  // Сразу пересчитываем: зачёт остатка месяца и списание разницы сейчас.
+  proration_billing_mode: "prorated_immediately",
+  // Не прошла оплата — подписка остаётся на прежнем тарифе.
+  on_payment_failure: "prevent_change",
+});
+
+/**
+ * Точный расчёт смены тарифа БЕЗ изменений и списаний: Paddle PATCH
+ * /subscriptions/{id}/preview. Показываем пользователю до подтверждения.
+ */
+export async function previewPlanChange(
+  subscriptionId: string,
+  priceId: string = ANNUAL_PRICE_ID,
+): Promise<PlanChangePreview> {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const res = (await paddleFetch(`/subscriptions/${subscriptionId}/preview`, {
+    method: "PATCH",
+    body: planChangeBody(priceId),
+  })) as any;
+  const d = res?.data ?? {};
+  const totals = d.immediate_transaction?.details?.totals;
+  const summary = d.update_summary;
+  return {
+    chargeNow: totals?.grand_total ?? (summary?.result?.action === "charge" ? summary.result.amount : null) ?? null,
+    credit: summary?.credit?.amount ?? null,
+    currency: String(d.currency_code ?? summary?.result?.currency_code ?? "USD"),
+    nextBilledAt: d.next_billed_at ?? null,
+  };
+}
+
+/** Смена тарифа: PATCH /subscriptions/{id}. Возвращает новый конец периода. */
+export async function changePlan(
+  subscriptionId: string,
+  priceId: string = ANNUAL_PRICE_ID,
+): Promise<{ periodEnd: string | null }> {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const res = (await paddleFetch(`/subscriptions/${subscriptionId}`, {
+    method: "PATCH",
+    body: planChangeBody(priceId),
+  })) as any;
+  const d = res?.data ?? {};
+  return { periodEnd: d.current_billing_period?.ends_at ?? d.next_billed_at ?? null };
+}

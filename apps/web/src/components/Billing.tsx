@@ -14,6 +14,7 @@ import {
 } from "@/lib/api";
 import { openPaddleTransaction, type PlanKey } from "@/lib/paddle";
 import { resumeSubscriptionFlow } from "@/lib/resume";
+import { PlanChangeCard } from "./PlanChangeCard";
 import { sendGa4Event } from "@/lib/gtm";
 import { PRICE, approxLocal } from "@/lib/pricing";
 
@@ -240,6 +241,10 @@ export function Billing({
             </dd>
           </div>
         </dl>
+
+        {canManage && sub.active && !sub.cancelAtPeriodEnd && planKey === "monthly" && (
+          <PlanChangeCard locale={locale} onDone={() => void load()} />
+        )}
 
         {sub.cancelAtPeriodEnd && (
           <div className="mt-4 rounded-2xl bg-[#fbf3e3] px-4 py-4 text-sm text-[#7a5a1e]">

@@ -410,3 +410,17 @@ export function syncState(childId: string, snapshot: SyncSnapshot) {
     body: JSON.stringify(snapshot),
   });
 }
+
+// Смена тарифа Месяц → Год. GET — точный расчёт Paddle (без списания), POST — подтверждение.
+// Суммы — в минорных единицах валюты (строка, как отдаёт Paddle: "1250" = 12,50).
+export type PlanChangeInfo =
+  | { eligible: false; reason: "unavailable" | "not_monthly" | "not_active" | "scheduled_change" }
+  | { eligible: true; chargeNow: string | null; credit: string | null; currency: string; nextBilledAt: string | null };
+
+export function getPlanChangePreview() {
+  return request<PlanChangeInfo>("/billing/plan-change");
+}
+
+export function confirmPlanChange() {
+  return request<{ ok: boolean; plan: "annual"; until: string | null }>("/billing/plan-change", { method: "POST" });
+}
