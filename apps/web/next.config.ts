@@ -15,6 +15,8 @@ const ANALYTICS_SCRIPT = [
   "https://www.facebook.com",
   // Cloudflare Web Analytics (beacon.min.js) — без кук.
   "https://static.cloudflareinsights.com",
+  // Сетевой маячок событий без куки (izn-beacon): скрипт b.js. Без этой строки CSP его блокировал.
+  "https://b.izntools.com",
 ];
 const ANALYTICS_CONNECT = [
   "https://www.google-analytics.com",
@@ -29,6 +31,8 @@ const ANALYTICS_CONNECT = [
   "https://connect.facebook.net",
   // Cloudflare Web Analytics — beacon шлёт данные сюда (POST /cdn-cgi/rum).
   "https://cloudflareinsights.com",
+  // izn-beacon шлёт события на b.izntools.com/e.
+  "https://b.izntools.com",
 ];
 
 // Paddle Billing (оплата): паддловский checkout.js грузится с cdn.paddle.com,
