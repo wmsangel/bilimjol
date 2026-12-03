@@ -181,6 +181,20 @@ function partyhatOn(): string {
   return `<g><path d="M110 18 L84 80 Q110 90 136 80 Z" fill="#F26D9D"/><path d="M110 18 L98 80 M110 18 L110 84 M110 18 L122 80" stroke="#fff" stroke-width="3" opacity=".45"/><circle cx="110" cy="16" r="7" fill="#F7C948"/><g fill="#4F86F7"><circle cx="97" cy="68" r="3.2"/><circle cx="123" cy="66" r="3.2"/><circle cx="110" cy="76" r="3.2"/></g></g>`;
 }
 
+// ── Новогодний набор: колпак Деда Мороза, новогодний свитер, полосатый шарф ──
+function santaHatOn(): string {
+  const red = "#D8343F", dk = "#A8222C", fur = "#F7F4EE";
+  return `<g transform="translate(11 -20) scale(.9)"><path d="M62 78 Q62 34 112 26 Q150 22 164 60 Q172 70 158 82 Q110 94 62 78 Z" fill="${red}"/><path d="M112 26 Q150 22 164 60 Q172 70 158 82 Q136 88 120 88 Q146 60 112 26 Z" fill="${dk}" opacity=".55"/><path d="M52 80 Q110 100 168 80 Q172 96 164 100 Q110 116 56 100 Q48 94 52 80 Z" fill="${fur}"/><path d="M60 92 Q110 108 160 92" fill="none" stroke="#E4DED2" stroke-width="3" opacity=".7"/><circle cx="168" cy="52" r="15" fill="${fur}"/><circle cx="164" cy="48" r="4" fill="#fff" opacity=".7"/></g>`;
+}
+function wNyScarf(): string {
+  return `<g><path d="M82 138 Q110 156 138 138 L138 152 Q110 168 82 152 Z" fill="#D8343F"/><path d="M96 144 Q110 150 124 144 L124 150 Q110 156 96 150 Z" fill="#F7F4EE"/><rect x="112" y="150" width="15" height="28" rx="5" fill="#B82833"/><rect x="112" y="158" width="15" height="5" fill="#F7F4EE"/><rect x="112" y="168" width="15" height="5" fill="#F7F4EE"/></g>`;
+}
+function snowflakeAt(cx: number, cy: number, r: number): string {
+  let d = "";
+  for (let i = 0; i < 3; i++) { const a = (i * Math.PI) / 3; d += `M${(cx - r * Math.cos(a)).toFixed(1)} ${(cy - r * Math.sin(a)).toFixed(1)} L${(cx + r * Math.cos(a)).toFixed(1)} ${(cy + r * Math.sin(a)).toFixed(1)} `; }
+  return `<path d="${d}" stroke="#F7F4EE" stroke-width="3" stroke-linecap="round" fill="none"/>`;
+}
+
 // ── Тематические наборы: супергерой / волшебник / пират ──
 function starAt(cx: number, cy: number, r: number, fill: string): string {
   const pts: string[] = [];
@@ -237,9 +251,12 @@ const CLOTHES: Record<string, Clothing> = {
   eyepatch: { slot: "face", name: "Повязка на глаз", draw: wEyepatch },
   herocape: { slot: "neck", name: "Плащ героя", draw: wHeroCape },
   herosuit: { slot: "body", name: "Костюм героя", color: "#2457E6", style: "tee", emblem: () => starAt(110, 168, 11, "#F7C948") },
+  santahat: { slot: "head", name: "Колпак Деда Мороза" },
+  nysweater: { slot: "body", name: "Новогодний свитер", color: "#1F8A4C", style: "tee", emblem: () => snowflakeAt(110, 168, 12) },
+  nyscarf: { slot: "neck", name: "Новогодний шарф", draw: wNyScarf },
   wizardrobe: { slot: "body", name: "Мантия волшебника", color: "#4B3B8F", inner: "#6A5AB0", trim: "#F7C948", style: "robe" },
 };
-const WARD_ORDER = ["cap", "kalpak", "tubeteika", "beanie", "ushanka", "bow", "partyhat", "crown", "helmet", "wizardhat", "piratehat", "glasses", "sunglasses", "heromask", "eyepatch", "tee", "sweater", "chapan", "spacesuit", "herosuit", "wizardrobe", "scarf", "bowtie", "medal", "herocape"];
+const WARD_ORDER = ["cap", "kalpak", "tubeteika", "beanie", "ushanka", "bow", "partyhat", "crown", "helmet", "wizardhat", "piratehat", "glasses", "sunglasses", "heromask", "eyepatch", "tee", "sweater", "chapan", "spacesuit", "herosuit", "wizardrobe", "scarf", "bowtie", "medal", "herocape", "santahat", "nysweater", "nyscarf"];
 
 function bodyOf(S: Spec, outfit: Outfit): string {
   const f = S.fur, b = S.belly, d = sh(f, S.darkAmt ?? -26);
@@ -295,7 +312,7 @@ function tubeteikaOn(): string {
   const dk = "#1F2C35", orn = "#E4C061", wht = "#F3EFE0";
   return `<g><path d="M58 68 Q58 42 110 40 Q162 42 162 68 Q110 78 58 68 Z" fill="${dk}"/><path d="M56 66 Q110 80 164 66 Q110 74 56 70 Z" fill="${orn}"/><g fill="${wht}"><path d="M70 64 l4 -7 l4 7z"/><path d="M91 62 l4 -7 l4 7z"/><path d="M112 62 l4 -7 l4 7z"/><path d="M133 63 l4 -7 l4 7z"/></g><path d="M96 50 q14 -8 28 0" fill="none" stroke="${orn}" stroke-width="2.5"/><circle cx="110" cy="42" r="4" fill="${orn}"/></g>`;
 }
-const HEADWEAR: Record<string, (S: Spec) => string> = { cap: capOn, kalpak: kalpakOn, tubeteika: tubeteikaOn, beanie: beanieOn, ushanka: ushankaOn, helmet: helmetOn, partyhat: partyhatOn, wizardhat: wizardHatOn, piratehat: pirateHatOn };
+const HEADWEAR: Record<string, (S: Spec) => string> = { cap: capOn, kalpak: kalpakOn, tubeteika: tubeteikaOn, beanie: beanieOn, ushanka: ushankaOn, helmet: helmetOn, partyhat: partyhatOn, wizardhat: wizardHatOn, piratehat: pirateHatOn, santahat: santaHatOn };
 
 function fitWrap(S: Spec, item: string, svg: string): string {
   const t = (S.fit && S.fit[item]) || "";
@@ -420,7 +437,7 @@ export interface WardrobeItem {
   unlockAt: number;
 }
 const UNLOCK_AT: Record<string, number> = {
-  tee: 0, scarf: 0, glasses: 4, cap: 6, partyhat: 7, bow: 8, sunglasses: 10, bowtie: 12, beanie: 10, tubeteika: 12, eyepatch: 14, sweater: 14, kalpak: 15, ushanka: 16, heromask: 18, chapan: 20, herocape: 22, wizardhat: 24, crown: 25, piratehat: 26, herosuit: 28, medal: 30, wizardrobe: 30, spacesuit: 34, helmet: 35,
+  tee: 0, scarf: 0, glasses: 4, cap: 6, partyhat: 7, bow: 8, sunglasses: 10, bowtie: 12, beanie: 10, tubeteika: 12, eyepatch: 14, sweater: 14, kalpak: 15, ushanka: 16, heromask: 18, chapan: 20, herocape: 22, wizardhat: 24, crown: 25, piratehat: 26, herosuit: 28, medal: 30, wizardrobe: 30, spacesuit: 34, helmet: 35, santahat: 12, nysweater: 14, nyscarf: 10,
 };
 
 export interface WardrobeSet {
@@ -433,6 +450,7 @@ export interface WardrobeSet {
 }
 export const SETS: WardrobeSet[] = [
   { id: "national", emoji: "🇰🇬", name: { ru: "Национальный", ky: "Улуттук" }, items: ["kalpak", "chapan"], unlockAt: 20 },
+  { id: "newyear", emoji: "🎄", name: { ru: "Новогодний", ky: "Жаңы жылдык" }, items: ["santahat", "nysweater", "nyscarf"], unlockAt: 14 },
   { id: "winter", emoji: "❄️", name: { ru: "Зимний", ky: "Кышкы" }, items: ["ushanka", "sweater", "scarf"], unlockAt: 16 },
   { id: "hero", emoji: "🦸", name: { ru: "Супергерой", ky: "Супер баатыр" }, items: ["heromask", "herocape", "herosuit"], unlockAt: 28 },
   { id: "wizard", emoji: "🧙", name: { ru: "Волшебник", ky: "Сыйкырчы" }, items: ["wizardhat", "wizardrobe"], unlockAt: 30 },
@@ -467,6 +485,9 @@ export function wardrobeIcon(k: string): string {
   else if (k === "spacesuit") s += '<path d="M8 12 Q22 4 36 12 L33 32 Q22 36 11 32z" fill="#E4E9F0"/><path d="M22 8 L28 12 L26 34 Q22 36 18 34 L16 12z" fill="#C3CDDC"/><circle cx="22" cy="22" r="4" fill="#5B9BD5"/>';
   else if (k === "wizardhat") s += '<path d="M24 3 Q20 5 18 11 L10 32 Q22 38 34 32 L26 11 Q25 5 24 3z" fill="#4B3B8F"/><path d="M6 32 Q22 40 38 32 Q22 37 6 33z" fill="#3A2E70"/><path d="M19 20 l1.3 2.7 2.9.4 -2.1 2 .5 2.9 -2.6 -1.4 -2.6 1.4 .5 -2.9 -2.1 -2 2.9 -.4z" fill="#F7C948"/><circle cx="24" cy="3" r="2.6" fill="#F7C948"/>';
   else if (k === "piratehat") s += '<path d="M4 20 Q22 6 40 20 Q41 26 33 27 Q22 20 11 27 Q3 26 4 20z" fill="#23222A"/><g fill="#EDEAE0"><circle cx="22" cy="16" r="4.5"/></g><g fill="#23222A"><circle cx="20.3" cy="15.5" r="1.1"/><circle cx="23.7" cy="15.5" r="1.1"/></g><g stroke="#EDEAE0" stroke-width="1.6" stroke-linecap="round"><line x1="18" y1="22" x2="26" y2="24"/><line x1="26" y1="22" x2="18" y2="24"/></g>';
+  else if (k === "santahat") s += '<path d="M8 28 Q8 8 24 5 Q36 4 38 20 Q40 24 36 28 Q22 32 8 28z" fill="#D8343F"/><path d="M6 28 Q22 34 38 28 Q40 34 34 35 Q22 38 8 35 Q4 32 6 28z" fill="#F7F4EE"/><circle cx="38" cy="14" r="4.5" fill="#F7F4EE"/>';
+  else if (k === "nysweater") s += '<path d="M8 12 Q22 3 36 12 L32 30 Q22 35 12 30z" fill="#1F8A4C"/><g stroke="#F7F4EE" stroke-width="2" stroke-linecap="round"><path d="M22 17 L22 27"/><path d="M17 19.5 L27 24.5"/><path d="M27 19.5 L17 24.5"/></g>';
+  else if (k === "nyscarf") s += '<path d="M8 14 Q22 24 36 14 L36 22 Q22 30 8 22z" fill="#D8343F"/><rect x="24" y="22" width="7" height="12" rx="2" fill="#B82833"/><rect x="24" y="26" width="7" height="2.5" fill="#F7F4EE"/><rect x="24" y="30" width="7" height="2.5" fill="#F7F4EE"/>';
   else if (k === "heromask") s += '<path fill-rule="evenodd" d="M6 15 Q22 10 38 15 L37 25 Q22 20 7 25z M17 20 A4 3 0 1 0 9 20 A4 3 0 1 0 17 20z M35 20 A4 3 0 1 0 27 20 A4 3 0 1 0 35 20z" fill="#2457E6"/>';
   else if (k === "eyepatch") s += '<path d="M28 9 L6 7" stroke="#2A2233" stroke-width="2" stroke-linecap="round"/><ellipse cx="28" cy="20" rx="8" ry="9" fill="#2A2233"/><ellipse cx="25" cy="16" rx="2" ry="2.6" fill="#4a4258" opacity=".5"/>';
   else if (k === "herocape") s += '<path d="M10 10 Q4 28 8 36 L15 33 Q11 20 15 12z" fill="#C21F3A"/><path d="M34 10 Q40 28 36 36 L29 33 Q33 20 29 12z" fill="#C21F3A"/><path d="M15 9 Q22 5 29 9 L27 15 Q22 11 17 15z" fill="#E23A4E"/>';
