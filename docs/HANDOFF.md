@@ -1,0 +1,85 @@
+# HANDOFF — bilimjol.com (обновлено 03.12.2026)
+
+Новая сессия: прочитай этот файл, `CLAUDE.md` (корень и `apps/web/AGENTS.md`), `research/ROADMAP.md`. Секретов здесь нет.
+
+## 1. Что за проект
+Детский образовательный сайт bilimjol.com (RU + KY, классы 0–11, программа КР), цель — деньги от подписки Premium
+при органическом трафике (SEO, поиск сторов; рекламы нет). Сильная сторона владельца — скорость производства,
+слабая — продажи и продвижение. Владелец: ИП Кыргызстана (реквизиты — в `~/.claude/CLAUDE.md`, не копировать сюда).
+
+- Веб: `apps/web` — Next.js 16 на Cloudflare Workers через `@opennextjs/cloudflare`.
+- API: `apps/api` — NestJS + Prisma на Railway (автодеплой по пушу в `main`).
+- Контент: `packages/shared/src/content` (1309 заданий, 98 тем, 14 тестов-тренажёров, 36 статей, RU+KY).
+- Подписка: Paddle Billing (live), общий Paddle-аккаунт сети (в чеке продавец «OCRSNIP»).
+- Соцсети: `social/` (рилсы, слайды, Telegram-доставка). Instagram @bilimjol.
+
+## 2. Текущее состояние (03.12)
+- Пейвол: бесплатны первые 8 заданий каждой темы (784 бесплатных / 525 по подписке), правило в `tasks.ts`
+  (`FREE_TASKS_PER_TOPIC`), поле `free` у заданий игнорируется. Предмет и класс задания = предмету/классу темы
+  (тест `paywall.test.ts`). Перенос заданий по темам — карта `RETOPIC` в `tasks.ts`.
+- Подписка: гостевой чекаут (409 «email уже есть» → кнопка «Войти и вернуться к оплате»), возобновление отменённой,
+  смена Месяц → Год в `/billing` (preview Paddle → подтверждение; живой проверки на реальной подписке не было),
+  quantity цены ограничен 1 (проверено 02.12: переключателя нет).
+- Маячок событий `b.izntools.com` починен 02.12 (CSP блокировал). События: GA4 + `iznTrack`, без ПДн.
+- «О проекте»: создатель Игорь Загородный, JSON-LD Organization с founder и sameAs (только Instagram), подпись в подвале.
+- Аудит контента Cursor слит 01.12, решения владельца внедрены (см. `docs/content-audit-2026-11-30.md`).
+- Рилсы с ведущим: пилоты Лисёнок/Робот (`social/scripts/host-reels2.mjs`, `HOST-REELS.md`), формат на оценке владельца.
+
+## 3. Что в работе и на какие даты (CRM id — первые 10 знаков)
+- 03.12 итоги формата рилсов `0mx46a8vp1` (сравнить просмотры с квизами ~185).
+- 04.12: индексация `0mweiaw4y9`; рилсы `0mx45u2bb8`; CSP frame-src mc.yandex.ru `0mx5nn8065`;
+  промокод «1 месяц Premium» `0mx5nnjcq4` (создание скидки в Paddle — только владелец по маршруту);
+  3D-ведущие, прототипы `0mx5nrlusf` (three.js, образец `~/Desktop/youtube_pipeline/vendor/cinecode/scripts/capture.mjs`);
+  админ-статистика v2 `0mwrebbk3b`.
+- 06.12: замер воронки №2 `0mx1d7epv8`; IELTS-спрос `0mwgpniu3d`; KY-словари (владелец) `0mvas0iuk0`; математика 3 кл. `0mwbme9no5`.
+- 07.12 соцсерия `0mwre89wc3`, статьи `0mvas0iuqc`; 08.12 рассылка MailerLite `0mwred7kwf` (порог N=50);
+  09.12 тонкие tests/games/articles `0mweiaxg6d`; 11.12 логика 10–11, визуал на мобильных; 13.12 IndexNow, Telegram Stars;
+  14.12 вход через Google `0mx4e0amyf`; 21.12 проверка ответа Google AI Mode про создателя `0mx3fxxmwa`.
+- Идеи без срока: пиксельный 2D-городок (Godot + SpriteCook), см. `research/IDEAS.md`.
+
+## 4. Открытые решения / ждут владельца
+- Одобрение формата рилсов с ведущим (итоги 03.12) и автопостинг Reels (сейчас выкладывает владелец вручную из Telegram).
+- Кабинет Paddle: сделано (quantity 1). Скидка/промокод — создаёт владелец (route подготовить 04.12).
+- Ручной GSC «Request indexing»: `/ru/gotovnost-k-shkole`, `/ky/articles/kak-vyuchit-stihotvorenie`.
+- Носитель кыргызского: `docs/content-audit-native-check-2026-12-01.md` (13 пунктов).
+- Факты по учебнику КР: Иссык-Куль «второе по величине горное озеро»; число материков принято 6 (школьная модель СНГ).
+- Публичного Telegram-канала проекта нет; в `sameAs` только Instagram. Бот `@bilimjol_bot` — служебный, не переименовывать.
+
+## 5. Где что лежит
+- План: `research/ROADMAP.md` (Очередь / Сделано / Заметки, метки `<!-- crm:ID -->`), идеи: `research/IDEAS.md`,
+  монетизация: `research/MONETIZATION*`. Дашборд-артефакт плана обновляется из ROADMAP.
+- Биллинг: `apps/api/src/billing/` (`billing.service.ts`, `paddle-api.ts`, спеки), веб: `apps/web/src/components/{SubscribePlans,Billing,PlanChangeCard}.tsx`,
+  `src/lib/{paddle,resume,pricing,premiumStats}.ts`, страница `app/[lang]/subscribe/page.tsx`.
+- Контент и тесты: `packages/shared/src/content/*` (генераторы `generated.ts`, `fill*.ts`, `higher.ts`, `tests.ts`, `explainers.ts`).
+- Аналитика: `apps/web/src/lib/gtm.ts` (`sendGa4Event`, `pushEvent`, маячок), CSP — `apps/web/next.config.ts`.
+- Соцсети: `social/` (`AUTOPOST.md`, `INTRO-SERIES.md`, `HOST-REELS.md`, `scripts/*`, `assets/hosts/*.svg`, `.telegram.json` — не в git).
+- Память проекта (Claude): `~/.claude/projects/-Users-igorzagorodnyi-Sites-izn-study/memory/` (индекс MEMORY.md).
+- Данные SEO/GA4/GSC/Bing и CRM-скрипты: `~/Sites/izn.project.stats/` (`crm_push.py` task/due/note/done/list, `crm_plan_audit.py`),
+  БД `~/.config/seo-stats/stats.db` (таблицы ga4_*, gsc_*, beacon_events_daily, social_daily).
+- Диспетчер: сессия «📡 Диспетчер [MY]», id `local_8d0f53ce-ddea-4fd3-a2b5-45a4263c8461`; отчёты — SendMessage ему.
+
+## 6. Как деплоить и проверять
+- Веб: `cd apps/web && npm run cf:deploy` (Node 22 зашит в скрипт). Сначала `npm run build > /tmp/build.log 2>&1; echo $?` — только по коду возврата.
+- API: пуш в `main` → Railway. Проверка: `curl .../billing/plan-change` без токена → 401 (маршрут есть); `/health` → ok.
+- Тесты: `cd packages/shared && npx vitest run`; `cd apps/api && npx vitest run`; `cd apps/web && npx tsc --noEmit && npx vitest run`.
+- На проде проверять curl с cache-bust (`?c=$RANDOM`); после выкатки один узел может минуту отдавать старую страницу.
+- Скриншоты прода — headless Chrome из кэша Playwright (UA iPhone, 390px ×2); ffmpeg 9.1 (после `brew reinstall`).
+
+## 7. Грабли и запреты
+- Один веб-деплой за ход, пуши пачкой (память `deploy-discipline`); пуш в свой `main` при зелёных тестах разрешён, force-push и удаление веток — только с вопросом.
+- Не вводить пароли/платёжные данные, не создавать аккаунты и не покупать; чекаут проверять через оверлей Paddle без ввода email.
+- Instagram: в Chrome владельца личный аккаунт, не @bilimjol — публиковать нельзя (ABORT-гейт AUTOPOST), аккаунты не переключать.
+- Paddle: ключ только в Railway env; sandbox не заводить (решение владельца); цена без переключателя количества.
+- AdSense не ставить (детский сайт). Рекламы и платного продвижения нет.
+- В Telegram владельцу отправлять через `social/.telegram.json` (ops-бот); при таймауте — `node --dns-result-order=ipv4first`.
+- Вопросы владельцу: если ход начат диспетчером — только блоком «ВОПРОСЫ» в сообщении ему (AskUserQuestion не вызывать).
+- Новая задача = CRM `task` + отдельной командой `due` + строка в ROADMAP с меткой `crm`; сроки только на дни ритма группы A (пн/ср/пт/вс).
+- Данные событий без ПДн (никаких email, id пользователя, текста поиска). Каждый новый инструмент — с событиями и SEO-посадочной.
+- CRM иногда отдаёт таймаут чтения — повторить по id из ROADMAP; `list` по префиксу может не находить задачи.
+- Контент: `id` заданий не менять (по ним прогресс детей); правки контента — тест `paywall.test.ts` должен остаться зелёным.
+
+## 8. Что я не доделал / стоит проверить
+- Смена тарифа Месяц → Год не проверена на реальной подписке (нужна активная месячная); при первой жизни — смотреть логи Railway `[paddle]`.
+- Рилсы: звук и озвучку не слушал, только кадры; автопостинг Reels не реализован.
+- Сверка план ↔ CRM по bilimjol показала 1 расхождение «CRM → нет в плане», какое — не выяснено (`crm_plan_audit.py`).
+- Контентная страница дня и `/seo`-аудит давно не делались (дни уходили на деньги).
