@@ -36,6 +36,7 @@
 - 07.12 соцсерия `0mwre89wc3`, статьи `0mvas0iuqc`; 08.12 рассылка MailerLite `0mwred7kwf` (порог N=50);
   09.12 тонкие tests/games/articles `0mweiaxg6d`; 11.12 логика 10–11, визуал на мобильных; 13.12 IndexNow, Telegram Stars;
   14.12 вход через Google `0mx4e0amyf`; 21.12 проверка ответа Google AI Mode про создателя `0mx3fxxmwa`.
+- 01.03.2027: упор на подготовку к ОРТ (рилсы, посты, сайт) `0mx7azdf7c`.
 - Идеи без срока: пиксельный 2D-городок (Godot + SpriteCook), см. `research/IDEAS.md`.
 
 ## 4. Открытые решения / ждут владельца
