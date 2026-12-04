@@ -140,6 +140,14 @@ export async function openPaddleTransaction(opts: {
   });
 }
 
+// Промокод из ссылки: /subscribe?promo=IGKG1 → код подставляется в оверлей Paddle (поле скидки
+// остаётся доступным). Только безопасная форма кода; код действует на месячную цену, поэтому для
+// годовой не передаём. В аналитику сам код не уходит (см. promoSource).
+export function promoFromSearch(search: string): string | null {
+  const v = new URLSearchParams(search).get("promo")?.trim() ?? "";
+  return /^[A-Za-z0-9]{3,16}$/.test(v) ? v.toUpperCase() : null;
+}
+
 export async function openPaddleCheckout(opts: {
   priceId: string;
   userId?: string;
@@ -149,8 +157,13 @@ export async function openPaddleCheckout(opts: {
 }): Promise<void> {
   onCompleteCb = opts.onComplete ?? null;
   const P = await loadPaddle();
+  const promo =
+    opts.priceId === PADDLE_PLANS.find((x) => x.key === "monthly")?.priceId && typeof window !== "undefined"
+      ? promoFromSearch(window.location.search)
+      : null;
   P.Checkout.open({
     items: [{ priceId: opts.priceId, quantity: 1 }],
+    ...(promo ? { discountCode: promo } : {}),
     ...(opts.userId ? { customData: { userId: opts.userId } } : {}),
     ...(opts.email ? { customer: { email: opts.email } } : {}),
     settings: {

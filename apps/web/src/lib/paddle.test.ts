@@ -3,7 +3,7 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 const gtm = vi.hoisted(() => ({ sendGa4Event: vi.fn() }));
 vi.mock("@/lib/gtm", () => gtm);
 
-import { trackCheckoutStep, promoSource } from "./paddle";
+import { trackCheckoutStep, promoSource, promoFromSearch } from "./paddle";
 
 describe("trackCheckoutStep — шаги чекаута Paddle без персональных данных", () => {
   beforeEach(() => gtm.sendGa4Event.mockClear());
@@ -55,5 +55,14 @@ describe("promo_applied — источник без кода и ПДн", () => {
     expect(promoSource("tgfree")).toBe("telegram");
     expect(promoSource("SPRING")).toBe("other");
     expect(promoSource(undefined)).toBe("other");
+  });
+});
+
+describe("promoFromSearch — код из ссылки", () => {
+  it("валидный код → в верхнем регистре", () => expect(promoFromSearch("?promo=igkg1")).toBe("IGKG1"));
+  it("нет параметра или мусор → null", () => {
+    expect(promoFromSearch("")).toBeNull();
+    expect(promoFromSearch("?promo=<script>")).toBeNull();
+    expect(promoFromSearch("?promo=ab")).toBeNull();
   });
 });
