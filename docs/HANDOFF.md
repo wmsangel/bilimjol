@@ -39,6 +39,7 @@
   09.12 тонкие tests/games/articles `0mweiaxg6d`; 11.12 логика 10–11, визуал на мобильных; 13.12 IndexNow, Telegram Stars;
   14.12 вход через Google `0mx4e0amyf`; 21.12 проверка ответа Google AI Mode про создателя `0mx3fxxmwa`.
 - 01.03.2027: упор на подготовку к ОРТ (рилсы, посты, сайт) `0mx7azdf7c`.
+- Языки (белорусский и др.): Cursor работает в ветке `languages-be`; я только проверяю и отчитываюсь, В main не пушить и не выкатывать без прямого «да» владельца (preview не на прод). Промт: `~/Sites/cursor-prompts-2026-12-04-bilimjol-languages.md`.
 - Идеи без срока: пиксельный 2D-городок (Godot + SpriteCook), см. `research/IDEAS.md`.
 
 ## 4. Открытые решения / ждут владельца
