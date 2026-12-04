@@ -1,4 +1,4 @@
-# HANDOFF — bilimjol.com (обновлено 03.12.2026, вечер)
+# HANDOFF — bilimjol.com (обновлено 04.12.2026)
 
 Новая сессия: прочитай этот файл, `CLAUDE.md` (корень и `apps/web/AGENTS.md`), `research/ROADMAP.md`. Секретов здесь нет.
 
@@ -24,14 +24,15 @@
 - «О проекте»: создатель Игорь Загородный, JSON-LD Organization с founder и sameAs (только Instagram), подпись в подвале.
 - Аудит контента Cursor слит 01.12, решения владельца внедрены (см. `docs/content-audit-2026-11-30.md`).
 - Рилсы с ведущим: Лисёнок/Робот (`social/scripts/host-reels2.mjs`, `HOST-REELS.md`). Итоги 03.12: просмотры 121/117/58 против квизов 137–170, роста нет, судим 07.12 (`0mx76at3d3`).
+- SEO 04.12: техника чистая, не в индексе ~20% (RU 25, KY 24 из 124) из-за обнаружения; подвалы получили прямые ссылки (Version 65f68976). Проверка индексации 09.12 (`0mweiaw4y9`).
+- Промокод: событие `promo_applied` готово, скидку создаёт владелец по `docs/PROMO-SETUP.md` (`0mx5nnjcq4`, 07.12).
 - Гардероб: набор «Новогодний» (колпак, свитер, шарф) выкачен 03.12 (`characterArt.ts`, Version 1c1dda46).
 
 ## 3. Что в работе и на какие даты (CRM id — первые 10 знаков)
 - 07.12 итоги формата рилсов №2 `0mx76at3d3` (просмотры против квизов ~185; от них зависят 3D-ведущие).
-- 04.12: индексация `0mweiaw4y9`; рилсы `0mx45u2bb8`; CSP frame-src mc.yandex.ru `0mx5nn8065`;
-  промокод «1 месяц Premium» `0mx5nnjcq4` (создание скидки в Paddle — только владелец по маршруту);
-  3D-ведущие, прототипы `0mx5nrlusf` (three.js, образец `~/Desktop/youtube_pipeline/vendor/cinecode/scripts/capture.mjs`);
-  админ-статистика v2 `0mwrebbk3b`.
+- 07.12: промокод `0mx5nnjcq4` (скидку создаёт владелец, `docs/PROMO-SETUP.md`); рабочая тетрадь 5 кл. `0mx8feavwb` (вопрос владельцу).
+- 09.12: индексация `0mweiaw4y9`; 3D-ведущие, прототипы `0mx5nrlusf` (three.js, образец `~/Desktop/youtube_pipeline/vendor/cinecode/scripts/capture.mjs`); олимпиадный блок `0mvatg0kt0`; тонкие tests/games `0mweiaxg6d`.
+- 11.12: админ-статистика v2 `0mwrebbk3b`.
 - 06.12: замер воронки №2 `0mx1d7epv8`; IELTS-спрос `0mwgpniu3d`; KY-словари (владелец) `0mvas0iuk0`; математика 3 кл. `0mwbme9no5`.
 - 07.12 соцсерия `0mwre89wc3`, статьи `0mvas0iuqc`; 08.12 рассылка MailerLite `0mwred7kwf` (порог N=50);
   09.12 тонкие tests/games/articles `0mweiaxg6d`; 11.12 логика 10–11, визуал на мобильных; 13.12 IndexNow, Telegram Stars;
