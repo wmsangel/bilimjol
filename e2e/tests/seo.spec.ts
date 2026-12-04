@@ -37,9 +37,11 @@ async function seoChecks(page: Page, path: string) {
   expect(canonical, `${path} canonical`).toBeTruthy();
   expect(canonical!.replace(/\/$/, ""), `${path} canonical matches`).toBe(pageUrl);
 
-  const robots = await page.locator('meta[name="robots"]').getAttribute("content");
-  if (robots) {
-    expect(robots.toLowerCase(), `${path} should not noindex`).not.toContain("noindex");
+  // robots meta is optional — Playwright getAttribute waits for the node, so count first.
+  const robotsCount = await page.locator('meta[name="robots"]').count();
+  if (robotsCount > 0) {
+    const robots = await page.locator('meta[name="robots"]').first().getAttribute("content");
+    expect(robots?.toLowerCase() ?? "", `${path} should not noindex`).not.toContain("noindex");
   }
 
   const hreflangRu = await page.locator('link[rel="alternate"][hreflang="ru"]').getAttribute("href");

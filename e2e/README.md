@@ -30,7 +30,7 @@ cd e2e && BASE_URL=https://example.com npx playwright test
 cd e2e && npx playwright test > /tmp/e2e.log 2>&1; echo $?
 ```
 
-Ожидается `0`. Если реальная проблема сайта — смотри `FINDINGS.md`; такие кейсы помечены `test.fixme`.
+Ожидается `0` (fixme-тесты не валят прогон). Если реальная проблема сайта — смотри `FINDINGS.md`; такие кейсы помечены `test.fixme`.
 
 ## Что проверяется
 
