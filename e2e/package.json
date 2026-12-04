@@ -1,0 +1,14 @@
+{
+  "name": "bilimjol-e2e-smoke",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Smoke checks against any Bilimjol BASE_URL (prod or preview)",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0"
+  }
+}
