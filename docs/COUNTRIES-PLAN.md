@@ -82,3 +82,17 @@
 
 ## 9. Связанные файлы
 Промт для Cursor (этап B): `~/Sites/cursor-prompts-2026-12-04-bilimjol-languages.md`; план и HANDOFF: `research/ROADMAP.md`, `docs/HANDOFF.md`; аудит контента: `docs/content-audit-2026-11-30.md`.
+
+## 10. Источники программ (найдены 04.12 помощником; «открыта» = страница прочитана, «из выдачи» = ссылка из поиска, содержимое не открывали)
+**Казахстан**
+- ЕНТ-2026 (открыта): https://www.gov.kz/memleket/entities/sci/press/news/details/1197627?lang=ru — 3 обязательных предмета (История Казахстана 20 заданий, грамотность чтения 10, математическая грамотность 10) + 2 профильных по 40; всего 120 заданий, 140 баллов, 240 минут.
+- Спецификации ЕНТ (из выдачи): https://testcenter.kz/upload/iblock/edc/14_.pdf (биология, с 2026; остальные предметы там же); справка: https://egov.kz/cms/ru/articles/about_ent
+- Типовые учебные планы (приказ № 500, из выдачи): https://adilet.zan.kz/rus/docs/V1200008170
+- Типовые программы приказа № 399 от 16.09.2022 (из выдачи, пример): https://uba.edu.kz/storage/app/media/tup-po-gk-10-11-kl-prikaz-399-russ.pdf ; единый перечень программ по математике/казахскому/русскому/познанию мира **не найден** — искать вручную на adilet.zan.kz и uba.edu.kz.
+**Беларусь**
+- Образовательный процесс 2026/2027 (открыта): https://adu.by/ru/homeru/obrazovatelnyj-protsess.html
+- I класс, программы 2026 (открыта): https://adu.by/ru/homeru/obrazovatelnyj-protsess/obshchee-srednee-obrazovanie/uchebnye-predmety-i-iv-klassy/i-klass.html (аналогично ii-klass.html; файлы программ в /images/2026/08/…).
+- «Человек и мир» (из выдачи): https://adu.by/images/2025/08/Uchebnye_programmy/Nachalnaya-shkola/Uch-pr-Chel-i-mir-1-3-2025-rus.pdf
+- ЦТ-2026 (открыта): https://edu.gov.by/en-uk/news/registration-for-centralized-testing-starts-9-april-participants-to-receive-two-sms-notifications/ — по предметам, регистрация отдельно, основной этап 26 мая – 5 июня; спецификации РИКЗ (скан, текст не читается): https://rikc.by/ru/specification/2026/11.pdf
+- **Не найдено:** страница «Учебные предметы» V–XI классов на adu.by (ссылка из поиска дала 404), перечень предметов ЦТ/ЦЭ (постановление № 11 от 05.01.2026) — открыть вручную.
+**Подтверждённые различия:** КЗ — единое ЕНТ из 5 предметов; РБ — ЦТ/ЦЭ по отдельным предметам; РБ начальная школа — единый предмет «Человек и мир». Остальное в разделе 3 остаётся непроверенным ориентиром.
