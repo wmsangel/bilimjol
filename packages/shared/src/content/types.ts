@@ -1,6 +1,40 @@
 // Модель учебного контента. Общая для веба, API и будущих мобильных приложений.
 
-export type Locale = "ru" | "ky";
+/** Школьная программа (страна). */
+export type Program = "kg" | "kz" | "by";
+
+/** Базовые языки (обязательны в каждом LocalizedText). */
+export type BaseLocale = "ru" | "ky";
+
+/** Дополнительные языки — поля опциональны, откат на ru через pick(). */
+export type ExtraLocale = "kk" | "be";
+
+export type Locale = BaseLocale | ExtraLocale;
+
+/** Допустимые пары программа → языки. */
+export const PROGRAM_LANGS: Record<Program, readonly Locale[]> = {
+  kg: ["ru", "ky"],
+  kz: ["kk", "ru"],
+  by: ["be", "ru"],
+} as const;
+
+export const PROGRAMS: readonly Program[] = ["kg", "kz", "by"] as const;
+
+export function isProgram(value: string): value is Program {
+  return (PROGRAMS as readonly string[]).includes(value);
+}
+
+export function isLocale(value: string): value is Locale {
+  return value === "ru" || value === "ky" || value === "kk" || value === "be";
+}
+
+/**
+ * Строка с обязательными ru/ky и опциональными новыми языками.
+ * Добавление kk/be в Locale НЕ требует правки всего контента сразу.
+ */
+export type LocalizedText = { ru: string; ky: string } & Partial<
+  Record<ExtraLocale, string>
+>;
 
 export type Subject =
   | "logic"
@@ -19,9 +53,6 @@ export type Difficulty = 1 | 2 | 3;
 
 /** Класс: 0 — подготовка к школе (садик), далее 1–11. */
 export type Grade = number;
-
-/** Строка, переведённая на все поддерживаемые языки. */
-export type LocalizedText = Record<Locale, string>;
 
 // Мини-урок «разобраться в теме»: что это, как думать, короткий пример.
 // Показывается ребёнку (особенно после ошибки), можно озвучить.
@@ -48,6 +79,11 @@ interface TaskBase {
   illustration?: string;
   /** «Задание со звёздочкой» — челлендж посложнее остальных в теме. */
   star?: boolean;
+  /**
+   * Программы, для которых задание актуально.
+   * По умолчанию (если поля нет) — ["kg"].
+   */
+  programs?: Program[];
 }
 
 /** Выбор одного варианта из нескольких. */
@@ -106,17 +142,54 @@ export const SUBJECTS: readonly Subject[] = [
 ] as const;
 
 export const subjectLabels: Record<Subject, LocalizedText> = {
-  logic: { ru: "Логика", ky: "Логика" },
-  math: { ru: "Математика", ky: "Математика" },
-  reading: { ru: "Чтение", ky: "Окуу" },
-  world: { ru: "Окружающий мир", ky: "Айлана-чөйрө" },
-  geography: { ru: "География", ky: "География" },
-  biology: { ru: "Биология", ky: "Биология" },
-  physics: { ru: "Физика", ky: "Физика" },
-  chemistry: { ru: "Химия", ky: "Химия" },
-  history: { ru: "История", ky: "Тарых" },
-  olympiad: { ru: "Олимпиада", ky: "Олимпиада" },
+  logic: { ru: "Логика", ky: "Логика", kk: "Логика", be: "Логіка" },
+  math: {
+    ru: "Математика",
+    ky: "Математика",
+    kk: "Математика",
+    be: "Матэматыка",
+  },
+  reading: { ru: "Чтение", ky: "Окуу", kk: "Оқу", be: "Чытанне" },
+  world: {
+    ru: "Окружающий мир",
+    ky: "Айлана-чөйрө",
+    kk: "Қоршаған әлем",
+    be: "Навакольны свет",
+  },
+  geography: {
+    ru: "География",
+    ky: "География",
+    kk: "География",
+    be: "Геаграфія",
+  },
+  biology: { ru: "Биология", ky: "Биология", kk: "Биология", be: "Біялогія" },
+  physics: { ru: "Физика", ky: "Физика", kk: "Физика", be: "Фізіка" },
+  chemistry: { ru: "Химия", ky: "Химия", kk: "Химия", be: "Хімія" },
+  history: { ru: "История", ky: "Тарых", kk: "Тарих", be: "Гісторыя" },
+  olympiad: {
+    ru: "Олимпиада",
+    ky: "Олимпиада",
+    kk: "Олимпиада",
+    be: "Алімпіяда",
+  },
 };
+
+/**
+ * Карта «тема → класс» по программе.
+ * Для kz/by заполнять позже (после сверки с МОН); сейчас — только структура.
+ */
+export type TopicGradeMap = Record<string, number>;
+
+export const topicGradeByProgram: Record<Program, TopicGradeMap> = {
+  kg: {},
+  kz: {},
+  by: {},
+};
+
+/** Программы задания (с дефолтом kg). */
+export function taskPrograms(task: TaskBase): Program[] {
+  return task.programs?.length ? task.programs : ["kg"];
+}
 
 /**
  * Проверяет ответ ученика.
