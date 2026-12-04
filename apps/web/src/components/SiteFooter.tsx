@@ -28,8 +28,8 @@ const T = {
 
 // Популярное — прямые ссылки на отдельные игры и тесты. Дают этим страницам
 // входящие с КАЖДОЙ страницы сайта (RU и KY) и помогают обходу тонких KY-URL.
-const POP_GAMES = ["bubbles", "build", "sprint"] as const;
-const POP_TESTS = ["add", "division"] as const;
+const POP_GAMES = ["bubbles", "build", "sprint", "memory", "trace"] as const;
+const POP_TESTS = ["add", "sub", "division", "mult-table", "squares", "compare", "speech"] as const;
 
 function Col({ title, links }: { title: string; links: [string, string][] }) {
   return (

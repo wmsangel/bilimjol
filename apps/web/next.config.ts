@@ -53,7 +53,7 @@ const csp = [
   "style-src 'self' 'unsafe-inline'",
   `script-src 'self' 'unsafe-inline' 'unsafe-eval' ${ANALYTICS_SCRIPT.join(" ")} ${PADDLE}`,
   `connect-src 'self' ${API} ${ANALYTICS_CONNECT.join(" ")} ${PADDLE}`,
-  `frame-src https://www.googletagmanager.com https://td.doubleclick.net ${PADDLE}`,
+  `frame-src https://www.googletagmanager.com https://td.doubleclick.net https://mc.yandex.ru https://mc.yandex.com ${PADDLE}`,
   "worker-src 'self' blob:",
 ].join("; ");
 

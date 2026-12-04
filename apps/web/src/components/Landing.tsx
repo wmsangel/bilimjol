@@ -565,6 +565,12 @@ export function Landing({ lang }: { lang: Locale }) {
             <Link href={`/${lang}/games`} className="hover:text-[#e6c079]">{t("Игры", "Оюндар")}</Link>
             <Link href={`/${lang}/tests`} className="hover:text-[#e6c079]">{t("Тесты", "Тесттер")}</Link>
             <Link href={readyHref} className="hover:text-[#e6c079]">{t("Тест готовности", "Даярдык тести")}</Link>
+            <Link href={`/${lang}/class/0`} className="hover:text-[#e6c079]">{t("Подготовка к школе", "Мектепке даярдык")}</Link>
+            <Link href={`/${lang}/class/1`} className="hover:text-[#e6c079]">{t("1 класс", "1-класс")}</Link>
+            <Link href={`/${lang}/tests/add`} className="hover:text-[#e6c079]">{t("Тест: сложение", "Тест: кошуу")}</Link>
+            <Link href={`/${lang}/tests/mult-table`} className="hover:text-[#e6c079]">{t("Тест: таблица умножения", "Тест: көбөйтүү таблицасы")}</Link>
+            <Link href={`/${lang}/tests/squares`} className="hover:text-[#e6c079]">{t("Тест: квадраты чисел", "Тест: сандардын квадраттары")}</Link>
+            <Link href={`/${lang}/games/memory`} className="hover:text-[#e6c079]">{t("Игра: мемори", "Оюн: мемори")}</Link>
           </div>
           <div className="flex flex-col gap-2.5 text-[15px]">
             <div className="mb-1 font-extrabold text-white">{t("Родителям", "Ата-энелерге")}</div>

@@ -3,7 +3,7 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 const gtm = vi.hoisted(() => ({ sendGa4Event: vi.fn() }));
 vi.mock("@/lib/gtm", () => gtm);
 
-import { trackCheckoutStep } from "./paddle";
+import { trackCheckoutStep, promoSource } from "./paddle";
 
 describe("trackCheckoutStep — шаги чекаута Paddle без персональных данных", () => {
   beforeEach(() => gtm.sendGa4Event.mockClear());
@@ -40,5 +40,20 @@ describe("trackCheckoutStep — шаги чекаута Paddle без персо
     trackCheckoutStep({ name: "checkout.items.updated" });
     trackCheckoutStep(undefined);
     expect(gtm.sendGa4Event).not.toHaveBeenCalled();
+  });
+});
+
+
+describe("promo_applied — источник без кода и ПДн", () => {
+  beforeEach(() => gtm.sendGa4Event.mockClear());
+  it("префикс кода → источник, сам код не отправляется", () => {
+    trackCheckoutStep({ name: "checkout.discount.applied", data: { discount: { code: "IGKG1" }, customer: { email: "a@b.c" } } });
+    expect(gtm.sendGa4Event).toHaveBeenCalledWith("promo_applied", { source: "instagram" });
+    expect(JSON.stringify(gtm.sendGa4Event.mock.calls[0])).not.toContain("IGKG1");
+  });
+  it("promoSource: telegram / other / мусор", () => {
+    expect(promoSource("tgfree")).toBe("telegram");
+    expect(promoSource("SPRING")).toBe("other");
+    expect(promoSource(undefined)).toBe("other");
   });
 });

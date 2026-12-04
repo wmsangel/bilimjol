@@ -53,8 +53,21 @@ const CHECKOUT_STEPS: Record<string, string> = {
   "checkout.completed": "completed",
 };
 
+// Промокод: событие promo_applied{source} — ИСТОЧНИК кампании по префиксу кода, сам код
+// и данные покупателя в событие не попадают. IG* — Instagram, TG* — Telegram, остальное — other.
+export function promoSource(code: unknown): string {
+  const c = typeof code === "string" ? code.trim().toUpperCase() : "";
+  if (/^(IG|INSTA)/.test(c)) return "instagram";
+  if (/^TG/.test(c)) return "telegram";
+  return "other";
+}
+
 export function trackCheckoutStep(ev: any): void {
   const name: string = ev?.name ?? ev?.type ?? "";
+  if (name === "checkout.discount.applied") {
+    sendGa4Event("promo_applied", { source: promoSource(ev?.data?.discount?.code ?? ev?.data?.discount_code) });
+    return;
+  }
   const step = CHECKOUT_STEPS[name];
   if (!step) return;
   const method = ev?.data?.payment?.method_details?.type;
