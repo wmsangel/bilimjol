@@ -39,7 +39,7 @@
   09.12 тонкие tests/games/articles `0mweiaxg6d`; 11.12 логика 10–11, визуал на мобильных; 13.12 IndexNow, Telegram Stars;
   14.12 вход через Google `0mx4e0amyf`; 21.12 проверка ответа Google AI Mode про создателя `0mx3fxxmwa`.
 - 01.03.2027: упор на подготовку к ОРТ (рилсы, посты, сайт) `0mx7azdf7c`.
-- Работа ведётся в worktree main: `/Users/igorzagorodnyi/Sites/izn.study-main` (основная папка izn.study стоит на ветке programs-languages ради превью Cursor-работы на localhost:3100; не коммитить в main из неё).
+- **Рабочая папка для main: `/Users/igorzagorodnyi/Sites/izn.study-work`** (worktree main). Папки `izn.study` и `izn.study-pl` занимает Cursor (ветки explain-drafts и programs-languages-inline): в них ничего не коммитить и ветки не переключать, пока Cursor работает. ux-audit запускать в izn.study только после explain-drafts.
 - Приёмка Cursor 05.12: elements-data, api-tests, e2e-smoke приняты; programs-languages принята технически, нужен второй заход (`cursor-prompts-2026-12-05-bilimjol-inline-texts.md`); слияния только по «да» владельца.
 - Пилот «сначала объяснение»: `docs/EXPLAIN-PILOT.md` (8 тем), промт `cursor-prompts-2026-12-05-bilimjol-explain-drafts.md`, дальше интерфейс `0mx9ud2olc` (09.12).
 - Страны и языки: план `docs/COUNTRIES-PLAN.md` (КР/КЗ/БЕЛ × язык × класс, первая — Казахстан) на проверке у владельца; Cursor работает в ветке `programs-languages` только после его «да»; я только проверяю и отчитываюсь, В main не пушить и не выкатывать без прямого «да» владельца (preview не на прод). Промт: `~/Sites/cursor-prompts-2026-12-04-bilimjol-languages.md`.
